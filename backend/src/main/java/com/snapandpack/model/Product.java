@@ -28,7 +28,7 @@ public class Product {
     @Column(name = "name", nullable = false)
     private String name;
 
-    /** "Bag" or "Cap". */
+    /** Always "Cap": the shop sells caps only. */
     @Column(name = "category", nullable = false)
     private String category;
 

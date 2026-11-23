@@ -23,7 +23,7 @@ CREATE TABLE products (
     price    DECIMAL(10, 2) NOT NULL,
     stock    INT            NOT NULL,
     image    NVARCHAR(500)  NULL,
-    CONSTRAINT ck_products_category CHECK (category IN ('Bag', 'Cap')),
+    CONSTRAINT ck_products_category CHECK (category IN ('Bag', 'Cap')),  -- narrowed to 'Cap' by script 07
     CONSTRAINT ck_products_gender CHECK (gender IN ('Men', 'Women', 'Unisex', 'Kids')),
     CONSTRAINT ck_products_price CHECK (price >= 0),
     CONSTRAINT ck_products_stock CHECK (stock >= 0)

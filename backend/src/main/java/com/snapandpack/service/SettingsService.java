@@ -27,10 +27,10 @@ public class SettingsService {
     static {
         Map<String, String> d = new LinkedHashMap<>();
         d.put("shop_name", "Snap & Pack");
-        d.put("tagline", "Bags & caps for every day");
+        d.put("tagline", "Caps for every day");
         d.put("announcement", "Free shipping on orders over KSh 6,500 \u00b7 Easy 30-day returns");
-        d.put("hero_title", "Carry it well.\nWear it better.");
-        d.put("hero_text", "Backpacks, handbags and caps in the sizes and colours you actually want.");
+        d.put("hero_title", "Top it off.\nWear it your way.");
+        d.put("hero_text", "Fitted, snapback and everyday caps in the sizes and colours you actually want.");
         d.put("perk1_title", "Free shipping");
         d.put("perk1_text", "On orders over KSh 6,500");
         d.put("perk2_title", "Easy returns");
@@ -39,7 +39,7 @@ public class SettingsService {
         d.put("perk3_text", "Here every day");
         d.put("perk4_title", "Secure checkout");
         d.put("perk4_text", "Your details stay safe");
-        d.put("footer_about", "Your one-stop shop for bags and caps.");
+        d.put("footer_about", "Your one-stop shop for caps.");
         d.put("contact_email", "");
         d.put("contact_phone", "");
         DEFAULTS = Collections.unmodifiableMap(d);

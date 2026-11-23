@@ -12,10 +12,13 @@ public final class PaymentDtos {
     private PaymentDtos() {
     }
 
-    /** What "Pay with M-Pesa" sends: only the phone number. The amount comes from the order in the database. */
+    /**
+     * What "Pay with M-Pesa" sends: only the phone number to charge, typed at payment time (it can differ from
+     * the contact number). Spaces and dashes are allowed. The amount comes from the order in the database.
+     */
     public record PayRequest(
             @NotBlank(message = "Enter the M-Pesa phone number")
-            @Pattern(regexp = "^(\\+?254|0)[17]\\d{8}$", message = "Enter a Safaricom number such as 0712345678")
+            @Pattern(regexp = "^\\s*(\\+?254|0)[\\s-]*[17]([\\s-]*\\d){8}\\s*$", message = "Enter a Safaricom number such as 0712 345 678")
             String phone) {
     }
 

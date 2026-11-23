@@ -8,10 +8,10 @@ const settings = await mountStoreChrome({ search: true });
 showSiteText(settings);
 
 let products = [];
-let filters = { category: '', gender: '', color: '', size: '', q: '' };
+let filters = { gender: '', color: '', size: '', q: '' };
 
 const SIDE_LINKS = [
-  ['All products', '', ''], ['Bags', 'category', 'Bag'], ['Caps', 'category', 'Cap'],
+  ['All caps', '', ''],
   ['Men', 'gender', 'Men'], ['Women', 'gender', 'Women'], ['Kids', 'gender', 'Kids'], ['Unisex', 'gender', 'Unisex'],
 ];
 
@@ -40,7 +40,7 @@ function setFilter(key, value) {
 
 // Clears every filter and the search box.
 function clearFilters() {
-  filters = { category: '', gender: '', color: '', size: '', q: '' };
+  filters = { gender: '', color: '', size: '', q: '' };
   $('#q').value = '';
   render();
 }
@@ -54,7 +54,6 @@ function search(text) {
 
 // Draws the filter controls, the side menu and the products that match the filters.
 function render() {
-  $('#fCategory').innerHTML = options('All types', ['Bag', 'Cap'], filters.category);
   $('#fGender').innerHTML = options('All genders', ['Men', 'Women', 'Unisex', 'Kids'], filters.gender);
   $('#fColor').innerHTML = options('All colours', unique('colors'), filters.color);
   $('#fSize').innerHTML = options('All sizes', unique('sizes'), filters.size);
@@ -64,11 +63,10 @@ function render() {
 
   const q = filters.q.trim().toLowerCase();
   const list = products.filter(p =>
-    (!filters.category || p.category === filters.category) &&
     (!filters.gender || p.gender === filters.gender) &&
     (!filters.color || p.colors.includes(filters.color)) &&
     (!filters.size || p.sizes.includes(filters.size)) &&
-    (!q || (p.name + ' ' + p.category + ' ' + p.gender + ' ' + p.colors.join(' ')).toLowerCase().includes(q)));
+    (!q || (p.name + ' ' + p.gender + ' ' + p.colors.join(' ')).toLowerCase().includes(q)));
 
   $('#grid').innerHTML = list.length ? list.map(card).join('') : '<p class="empty">No products match these filters. Try clearing them.</p>';
 }
@@ -80,7 +78,7 @@ function card(p) {
   return `<article class="card">
     <div class="pic">${tag}${picture}</div>
     <h3>${esc(p.name)}</h3>
-    <div class="meta">${esc(p.gender)} · ${esc(p.category)}</div>
+    <div class="meta">${esc(p.gender)}</div>
     <div class="dots">${p.colors.map(c => `<span class="dot" title="${esc(c)}" style="background:${COLORS[c] || '#ccc'}"></span>`).join('')}</div>
     <div class="row">
       <select aria-label="Colour" data-color="${p.id}">${p.colors.map(c => `<option>${esc(c)}</option>`).join('')}</select>

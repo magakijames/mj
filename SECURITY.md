@@ -43,7 +43,7 @@ Nothing here has been run against a real Microsoft SQL Server, Safaricom or a ma
 | --- | --- |
 | Roles CUSTOMER, ADMIN, INVENTORY_MANAGER, ORDER_MANAGER, SUPER_ADMIN | Built, plus SUPPORT (read-only), which already existed |
 | Ownership checks on customer orders | Built. Orders, payments and notifications that belong to someone else answer "not found" |
-| Managing categories | Not built. Categories are fixed as Bag and Cap |
+| Managing categories | Not needed: the shop sells caps only, and the database allows only the Cap category |
 
 ### C. Input validation
 

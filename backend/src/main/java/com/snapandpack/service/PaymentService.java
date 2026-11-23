@@ -219,7 +219,7 @@ public class PaymentService {
             digits = "254" + digits.substring(1);
         }
         if (!digits.matches("254[17]\\d{8}")) {
-            throw ApiException.badRequest("Enter a Safaricom number such as 0712345678");
+            throw ApiException.badRequest("Enter a Safaricom number such as 0712 345 678");
         }
         return digits;
     }

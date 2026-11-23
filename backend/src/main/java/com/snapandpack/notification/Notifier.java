@@ -9,6 +9,14 @@ import com.snapandpack.model.User;
  */
 public interface Notifier {
 
+    /**
+     * The channel's name: "log", "email", "sms" or "whatsapp". Users can switch off email, SMS and
+     * WhatsApp for order messages on their Account page; the log is always written.
+     */
+    default String kind() {
+        return "log";
+    }
+
     /** Sends a short message with a subject line to one user. */
     void send(User user, String subject, String message);
 

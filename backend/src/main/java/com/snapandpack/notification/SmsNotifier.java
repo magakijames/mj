@@ -26,6 +26,12 @@ public class SmsNotifier implements Notifier {
     private static final Logger log = LoggerFactory.getLogger(SmsNotifier.class);
 
     /** Would send the message as an SMS. For now it only records that it was asked to. */
+    /** This channel's name, matched against the user's message preferences. */
+    @Override
+    public String kind() {
+        return "sms";
+    }
+
     @Override
     public void send(User user, String subject, String message) {
         log.warn("SMS is not connected yet. Not sent to {}: {}", user.getEmail(), subject);

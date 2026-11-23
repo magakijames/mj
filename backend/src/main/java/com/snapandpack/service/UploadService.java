@@ -1,6 +1,8 @@
 package com.snapandpack.service;
 
 import com.snapandpack.exception.ApiException;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -16,7 +18,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 /**
- * Saves product photos uploaded by staff. An upload is an easy way to smuggle in a harmful file, so:
+ * Saves product photos uploaded by staff, and profile photos uploaded by anyone with an account. An upload is an easy way to smuggle in a harmful file, so:
  *   - only JPEG and PNG are accepted, judged by the file's first bytes, not by its name
  *   - the file must actually decode as a picture
  *   - the picture is written out again from its pixels, which drops anything hidden inside the file
@@ -27,6 +29,7 @@ import org.springframework.web.multipart.MultipartFile;
 public class UploadService {
 
     private static final int MAX_SIDE = 8000;
+    private static final int AVATAR_SIZE = 256;
 
     private final Path folder;
     private final long maxBytes;
@@ -67,6 +70,67 @@ public class UploadService {
                 ImageIO.write(image, format, out);
             }
             return "uploads/" + name;
+        } catch (IOException e) {
+            throw ApiException.badRequest("That file could not be read as a photo");
+        }
+    }
+
+    /**
+     * Checks and saves a profile photo, with the same checks as product photos. The picture is cut to a
+     * centred square and shrunk to 256 by 256 pixels. Returns the path to store on the account,
+     * such as uploads/avatars/ab12.png.
+     */
+    public String saveAvatar(MultipartFile file) {
+        BufferedImage image = readImage(file);
+        int side = Math.min(image.getWidth(), image.getHeight());
+        BufferedImage square = image.getSubimage((image.getWidth() - side) / 2, (image.getHeight() - side) / 2, side, side);
+        BufferedImage small = new BufferedImage(AVATAR_SIZE, AVATAR_SIZE, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g = small.createGraphics();
+        g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+        g.drawImage(square, 0, 0, AVATAR_SIZE, AVATAR_SIZE, null);
+        g.dispose();
+        try {
+            Path avatars = Files.createDirectories(folder.resolve("avatars"));
+            String name = UUID.randomUUID() + ".png";
+            try (OutputStream out = Files.newOutputStream(avatars.resolve(name))) {
+                ImageIO.write(small, "png", out);
+            }
+            return "uploads/avatars/" + name;
+        } catch (IOException e) {
+            throw new IllegalStateException("Could not save the photo", e);
+        }
+    }
+
+    /** Deletes a profile photo saved by saveAvatar. Paths that are not profile photos are ignored. */
+    public void deleteAvatar(String path) {
+        if (path == null || !path.matches("uploads/avatars/[0-9a-f-]{36}\\.png")) {
+            return;
+        }
+        try {
+            Files.deleteIfExists(folder.resolve(path.substring("uploads/".length())));
+        } catch (IOException e) {
+            // A photo that cannot be deleted is only wasted space; the account no longer points to it.
+        }
+    }
+
+    /** Checks an uploaded file is a JPEG or PNG within the limits and decodes it. */
+    private BufferedImage readImage(MultipartFile file) {
+        if (file == null || file.isEmpty()) {
+            throw ApiException.badRequest("Choose a photo to upload");
+        }
+        if (file.getSize() > maxBytes) {
+            throw new ApiException(HttpStatus.PAYLOAD_TOO_LARGE, "The photo is too large. The limit is " + (maxBytes / 1024 / 1024) + " MB.");
+        }
+        try {
+            byte[] bytes = file.getBytes();
+            BufferedImage image = ImageIO.read(new ByteArrayInputStream(bytes));
+            if (detectFormat(bytes) == null || image == null) {
+                throw ApiException.badRequest("Only JPEG and PNG photos can be uploaded");
+            }
+            if (image.getWidth() > MAX_SIDE || image.getHeight() > MAX_SIDE) {
+                throw ApiException.badRequest("The photo is too big. Each side can be at most " + MAX_SIDE + " pixels.");
+            }
+            return image;
         } catch (IOException e) {
             throw ApiException.badRequest("That file could not be read as a photo");
         }

@@ -1,51 +1,51 @@
 /* Storefront: home page, product grid, cart and order pages. */
 .layout{display:grid;grid-template-columns:220px 1fr;gap:22px;margin-top:22px}
-.side{background:#fff;border:1px solid var(--line);border-radius:6px;align-self:start;overflow:hidden}
+.side{background:var(--card);border:1px solid var(--line);border-radius:6px;align-self:start;overflow:hidden}
 .side h3{margin:0;padding:14px 16px;background:var(--ink);color:#fff;font-size:15px;font-weight:600}
 .side ul{list-style:none;margin:0;padding:0}
 .side li{padding:12px 16px;font-size:14px;cursor:pointer;border-bottom:1px solid var(--line);border-left:3px solid transparent}
-.side li:hover{background:#f3f4f2}
-.side li.on{border-left-color:var(--brass);font-weight:700;color:var(--ink);background:#f3f4f2}
+.side li:hover{background:var(--soft)}
+.side li.on{border-left-color:var(--brass);font-weight:700;color:var(--heading);background:var(--soft)}
 /* hero + slider */
 .hero{display:grid;grid-template-columns:1fr 1.05fr;background:var(--navy);border-radius:6px;overflow:hidden;min-height:340px}
 .hero-text{padding:44px 44px;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .hero h1{font-size:46px;line-height:1.05;margin:0 0 16px;font-weight:700;letter-spacing:-.02em}
 .hero p{margin:0 0 26px;color:#c3ccd6;font-size:16px;max-width:34ch}
-.slider{position:relative;background:#fff;overflow:hidden;min-height:300px}
+.slider{position:relative;background:var(--card);overflow:hidden;min-height:300px}
 .slide{position:absolute;inset:0;opacity:0;transform:translateX(48px);transition:opacity .8s ease,transform .8s ease;pointer-events:none;display:flex;flex-direction:column}
 .slide.on{opacity:1;transform:none;pointer-events:auto}
 .slide img{flex:1;min-height:0;width:100%;object-fit:contain;padding:18px 18px 4px}
-.slide button{margin:0;border:0;border-top:1px solid var(--line);background:#fff;text-align:left;padding:12px 18px;cursor:pointer;font:600 14px var(--body);display:flex;justify-content:space-between;color:var(--ink)}
+.slide button{margin:0;border:0;border-top:1px solid var(--line);background:var(--card);text-align:left;padding:12px 18px;cursor:pointer;font:600 14px var(--body);display:flex;justify-content:space-between;color:var(--heading)}
 .slide button:hover{color:var(--brass-d)}
 .dots-nav{position:absolute;top:12px;right:14px;display:flex;gap:6px}
 .dots-nav i{width:22px;height:3px;background:#cfd5d9;cursor:pointer;border-radius:2px;transition:background .3s}
 .dots-nav i.on{background:var(--brass)}
-.perks{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:6px}
+.perks{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border:1px solid var(--line);border-radius:6px}
 .perks li{padding:14px 18px;font-size:13px;color:var(--muted);border-right:1px solid var(--line)}
 .perks li:last-child{border-right:0}
-.perks b{display:block;color:var(--ink);font-size:14px}
+.perks b{display:block;color:var(--heading);font-size:14px}
 /* moving strip */
-.marquee{margin-top:30px;overflow:hidden;border-block:1px solid var(--line);background:#fff;padding:14px 0}
+.marquee{margin-top:30px;overflow:hidden;border-block:1px solid var(--line);background:var(--card);padding:14px 0}
 .track{display:flex;gap:16px;width:max-content;animation:slide 70s linear infinite}
 .marquee:hover .track{animation-play-state:paused}
 .mi{width:150px;flex:none;cursor:pointer;font-size:12px;color:var(--muted)}
-.mi img{width:150px;height:130px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:4px;display:block;margin-bottom:4px;transition:transform .3s}
+.mi img{width:150px;height:130px;object-fit:contain;background:var(--card);border:1px solid var(--line);border-radius:4px;display:block;margin-bottom:4px;transition:transform .3s}
 .mi:hover img{transform:translateY(-3px)}
 @keyframes slide{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.track{animation:none}.marquee{overflow-x:auto}.slide{transition:none}}
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-.filters select{padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--text)}
+.filters select{padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--text)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:7px;transition:box-shadow .25s,border-color .25s}
 .card:hover{border-color:#b9c0c4;box-shadow:0 8px 22px rgba(22,32,46,.09)}
-.pic{height:210px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted);background:#fff;border:1px solid #eceeed;position:relative;overflow:hidden}
+.pic{height:210px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted);background:var(--card);border:1px solid #eceeed;position:relative;overflow:hidden}
 .pic img{width:100%;height:100%;object-fit:contain;transition:transform .45s ease}
 .card:hover .pic img{transform:scale(1.06)}
 .tag{position:absolute;top:8px;left:8px;background:var(--ink);color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:3px}
 .tag.out{background:var(--red)}
 .card h4{margin:4px 0 0;font-size:16px;font-weight:600}
-.price{font:700 18px var(--head);color:var(--ink)}
-.card select{padding:8px;border:1px solid var(--line);border-radius:4px;width:100%;background:#fff}
+.price{font:700 18px var(--head);color:var(--heading)}
+.card select{padding:8px;border:1px solid var(--line);border-radius:4px;width:100%;background:var(--card)}
 .row{display:flex;gap:6px}
 .dots{display:flex;gap:5px}
 .dot{width:14px;height:14px;border-radius:50%;border:1px solid #b5bcc0}
@@ -55,15 +55,15 @@
 .newsletter input{flex:1;padding:12px;border:0;border-radius:4px}
 .newsletter .btn{background:var(--brass)}.newsletter .btn:hover{background:var(--brass-d)}
 .ci{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
-.qty button{width:26px;height:26px;border:1px solid var(--line);background:#fff;border-radius:4px;cursor:pointer}
-.orderbox{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:12px;font-size:14px}
+.qty button{width:26px;height:26px;border:1px solid var(--line);background:var(--card);border-radius:4px;cursor:pointer}
+.orderbox{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:12px;font-size:14px}
 
 /* ---- added for the multi-page layout ---- */
 .side h2{margin:0;padding:14px 16px;background:var(--ink);color:#fff;font-size:15px;font-weight:600}
 .side li{padding:0;border-left:0}
 .side li button{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:12px 16px;font:inherit;color:inherit;cursor:pointer}
-.side li button:hover{background:#f3f4f2}
-.side li button.on{border-left-color:var(--brass);font-weight:700;color:var(--ink);background:#f3f4f2}
+.side li button:hover{background:var(--soft)}
+.side li button.on{border-left-color:var(--brass);font-weight:700;color:var(--heading);background:var(--soft)}
 .section-title{margin:44px 0 16px}
 .card h3{margin:4px 0 0;font-size:16px;font-weight:600}
 .row.buy{justify-content:space-between;align-items:center;margin-top:auto}
@@ -71,7 +71,7 @@
 .cart-layout{display:grid;grid-template-columns:1fr 340px;gap:22px;align-items:start;margin-top:16px}
 .ci{display:grid;grid-template-columns:64px 1fr auto auto;gap:14px;align-items:center}
 .ci:last-child{border-bottom:0}
-.ci img{width:64px;height:64px;object-fit:contain;border:1px solid var(--line);border-radius:4px;background:#fff}
+.ci img{width:64px;height:64px;object-fit:contain;border:1px solid var(--line);border-radius:4px;background:var(--card)}
 .ci-info{display:flex;flex-direction:column}
 .ci-total{min-width:90px;text-align:right;font-variant-numeric:tabular-nums}
 .qty{display:inline-flex;align-items:center;gap:8px}
@@ -84,3 +84,52 @@
 .pay-note{flex-basis:100%}
 .pay-note:empty{display:none}
 .orderbox.highlight{border-color:var(--brass);box-shadow:0 0 0 2px rgba(169,130,74,.25)}
+
+/* ================= phones and tablets ================= */
+@media(max-width:1100px) and (min-width:861px){
+  .layout{grid-template-columns:180px 1fr}
+  .hero h1{font-size:38px}
+  .hero-text{padding:32px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+}
+@media(max-width:860px){
+  /* The category list becomes a row of buttons you can scroll sideways. */
+  .side ul{display:flex;overflow-x:auto;gap:6px;padding:10px}
+  .side li{border:0;flex:none}
+  .side li button{border:1px solid var(--line);border-radius:999px;padding:7px 14px;white-space:nowrap}
+  .side li button.on{border-color:var(--brass)}
+  .side h2{display:none}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+  .filters select{flex:1;min-width:130px}
+}
+@media(max-width:600px){
+  .hero{min-height:0}
+  .hero-text{padding:22px}
+  .hero h1{font-size:28px}
+  .hero p{font-size:14px;margin-bottom:16px}
+  .slider{min-height:230px}
+  .perks{grid-template-columns:1fr 1fr}
+  .perks li{padding:10px 12px;border-bottom:1px solid var(--line)}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .card{padding:8px;gap:5px}
+  .pic{height:140px}
+  .card h3{font-size:14px}
+  .card .row{flex-direction:column}
+  .row.buy{flex-direction:row;flex-wrap:wrap;gap:6px}
+  .row.buy .btn{flex:1}
+  .price{font-size:16px}
+  .newsletter{padding:20px;flex-direction:column;align-items:stretch}
+  .newsletter form{flex-direction:column;min-width:0;width:100%;max-width:none}
+  .newsletter input,.newsletter .btn{width:100%;min-width:0}
+  .pay input{width:100%}
+  .pay .btn{width:100%}
+  .orderbox header{gap:6px}
+}
+@media(max-width:360px){
+  .grid{grid-template-columns:1fr}
+}
+
+/* ---- paying, checkout ---- */
+.pay-label{font-size:13px;font-weight:600}
+.check{flex-direction:row!important;align-items:center;gap:8px!important;font-weight:500!important}
+.check input{width:auto!important}

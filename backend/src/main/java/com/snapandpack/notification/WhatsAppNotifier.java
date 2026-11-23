@@ -28,6 +28,12 @@ public class WhatsAppNotifier implements Notifier {
     private static final Logger log = LoggerFactory.getLogger(WhatsAppNotifier.class);
 
     /** Would send the message on WhatsApp. For now it only records that it was asked to. */
+    /** This channel's name, matched against the user's message preferences. */
+    @Override
+    public String kind() {
+        return "whatsapp";
+    }
+
     @Override
     public void send(User user, String subject, String message) {
         log.warn("WhatsApp is not connected yet. Not sent to {}: {}", user.getEmail(), subject);

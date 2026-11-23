@@ -3,7 +3,7 @@
 // Support staff see the customer list only, without the controls.
 import { api } from '../core/api.js';
 import { ROLES, ROLE_NOTES } from '../core/config.js';
-import { $, esc, dateTime, toast, roleLabel } from '../core/ui.js';
+import { $, esc, dateTime, toast, roleLabel, avatarHtml } from '../core/ui.js';
 import { openAdminPage, showError } from './layout.js';
 
 let me = null;
@@ -64,7 +64,7 @@ function userRow(u) {
       <button class="btn small ${u.active ? 'danger' : 'ghost'}" data-active="${u.id}" data-to="${!u.active}">${u.active ? 'Deactivate' : 'Activate'}</button>
     </div>`}</td>`;
   return `<tr>
-    <td>${esc(u.name)}</td>
+    <td><div class="cell-user">${avatarHtml(u)}<span>${esc(u.name)}</span></div></td>
     <td>${esc(u.email)}</td>
     <td>${role}</td>
     <td>${status}</td>

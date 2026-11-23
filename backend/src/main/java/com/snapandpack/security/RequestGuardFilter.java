@@ -67,7 +67,8 @@ public class RequestGuardFilter extends OncePerRequestFilter {
     private static boolean isAuthAddress(String uri) {
         return uri.equals("/api/auth/login") || uri.equals("/api/auth/register")
                 || uri.equals("/api/auth/forgot-password") || uri.equals("/api/auth/reset-password")
-                || uri.equals("/api/auth/verify-email") || uri.startsWith("/api/auth/mfa/");
+                || uri.equals("/api/auth/verify-email") || uri.startsWith("/api/auth/mfa/")
+                || uri.equals("/api/account/password") || uri.equals("/api/account/email");
     }
 
     /** Counts one request against a key and reports whether the key has now gone past its limit for this minute. */

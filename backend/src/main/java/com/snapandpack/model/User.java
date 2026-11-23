@@ -50,6 +50,28 @@ public class User {
     @Column(name = "password_changed_at")
     private LocalDateTime passwordChangedAt;
 
+    /** Contact phone number, used to fill in checkout. Not the number M-Pesa charges. */
+    @Column(name = "phone")
+    private String phone;
+
+    /** The profile photo, as uploads/avatars/<name>.png, or null to show the initials instead. */
+    @Column(name = "avatar")
+    private String avatar;
+
+    /** "light", "dark" or "system" (follow the device). */
+    @Column(name = "theme", nullable = false)
+    private String theme = "system";
+
+    /** Whether messages about orders may be sent by email, SMS and WhatsApp once those are connected. */
+    @Column(name = "notify_email", nullable = false)
+    private boolean notifyEmail = true;
+
+    @Column(name = "notify_sms", nullable = false)
+    private boolean notifySms = true;
+
+    @Column(name = "notify_whatsapp", nullable = false)
+    private boolean notifyWhatsapp = true;
+
     /** True once the user has opened the confirmation link sent to their email address. */
     @Column(name = "email_verified", nullable = false)
     private boolean emailVerified;
@@ -106,6 +128,24 @@ public class User {
 
     public LocalDateTime getPasswordChangedAt() { return passwordChangedAt; }
     public void setPasswordChangedAt(LocalDateTime passwordChangedAt) { this.passwordChangedAt = passwordChangedAt; }
+
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone; }
+
+    public String getAvatar() { return avatar; }
+    public void setAvatar(String avatar) { this.avatar = avatar; }
+
+    public String getTheme() { return theme; }
+    public void setTheme(String theme) { this.theme = theme; }
+
+    public boolean isNotifyEmail() { return notifyEmail; }
+    public void setNotifyEmail(boolean notifyEmail) { this.notifyEmail = notifyEmail; }
+
+    public boolean isNotifySms() { return notifySms; }
+    public void setNotifySms(boolean notifySms) { this.notifySms = notifySms; }
+
+    public boolean isNotifyWhatsapp() { return notifyWhatsapp; }
+    public void setNotifyWhatsapp(boolean notifyWhatsapp) { this.notifyWhatsapp = notifyWhatsapp; }
 
     public boolean isEmailVerified() { return emailVerified; }
     public void setEmailVerified(boolean emailVerified) { this.emailVerified = emailVerified; }

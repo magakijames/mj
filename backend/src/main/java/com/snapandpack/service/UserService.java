@@ -70,7 +70,7 @@ public class UserService {
             throw ApiException.conflict("That email is already registered");
         }
         User user = new User();
-        user.setName(name.trim());
+        user.setName(name.trim().replaceAll("\\s+", " "));
         user.setEmail(cleanEmail);
         user.setPasswordHash(passwordEncoder.encode(password));
         user.setRole(role);

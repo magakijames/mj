@@ -2,6 +2,7 @@ package com.snapandpack.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import java.time.Instant;
 
@@ -13,7 +14,8 @@ public final class AuthDtos {
 
     /** What the register form sends. */
     public record RegisterRequest(
-            @NotBlank(message = "Enter your name") @Size(max = 100) String name,
+            @NotBlank(message = "Enter your name") @Size(max = 100)
+            @Pattern(regexp = Names.FULL_NAME, message = Names.FULL_NAME_MESSAGE) String name,
             @NotBlank(message = "Enter your email") @Email(message = "Enter a valid email address") @Size(max = 255) String email,
             @NotBlank(message = "Enter a password") String password) {
     }

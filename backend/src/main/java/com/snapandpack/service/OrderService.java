@@ -137,8 +137,9 @@ public class OrderService {
         }
         audit.record("ORDER_STATUS_CHANGED", "Order #" + order.getId() + ": " + order.getStatus() + " to " + status);
         order.setStatus(status);
-        notifications.notify(order.getUser(), "Order #" + order.getId() + " " + status.name().toLowerCase(),
-                "Your order #" + order.getId() + " is now " + status.name().toLowerCase() + ".", "pages/orders.html");
+        String label = status.name().toLowerCase().replace('_', ' ');
+        notifications.notify(order.getUser(), "Order #" + order.getId() + " " + label,
+                "Your order #" + order.getId() + " is now " + label + ".", "pages/orders.html");
         return OrderResponse.from(order);
     }
 }

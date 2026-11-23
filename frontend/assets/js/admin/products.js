@@ -20,10 +20,9 @@ async function load() {
 function render() {
   $('#productCount').textContent = products.length + (products.length === 1 ? ' product' : ' products');
   $('#productTable').innerHTML = `<table class="tbl">
-    <thead><tr><th>Product</th><th>Type</th><th>For</th><th>Colours</th><th>Sizes</th><th class="num">Price</th><th class="num">Stock</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+    <thead><tr><th>Product</th><th>For</th><th>Colours</th><th>Sizes</th><th class="num">Price</th><th class="num">Stock</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
     <tbody>${products.map(p => `<tr>
       <td><div class="cell-product">${p.image ? `<img class="thumb" src="${esc(imageUrl(p.image))}" alt="">` : '<span class="thumb"></span>'}<span>${esc(p.name)}</span></div></td>
-      <td>${esc(p.category)}</td>
       <td>${esc(p.gender)}</td>
       <td>${esc(p.colors.join(', '))}</td>
       <td>${esc(p.sizes.join(', '))}</td>
@@ -42,7 +41,6 @@ function openForm(id) {
   const p = products.find(x => x.id === id);
   $('#formTitle').textContent = p ? 'Edit product' : 'Add product';
   $('#pName').value = p?.name ?? '';
-  $('#pCategory').value = p?.category ?? 'Bag';
   $('#pGender').value = p?.gender ?? 'Unisex';
   $('#pColors').value = p?.colors.join(', ') ?? '';
   $('#pSizes').value = p?.sizes.join(', ') ?? '';
@@ -64,7 +62,7 @@ const split = text => text.split(',').map(x => x.trim()).filter(Boolean);
 $('#productForm').addEventListener('submit', async e => {
   e.preventDefault();
   const body = {
-    name: $('#pName').value.trim(), category: $('#pCategory').value, gender: $('#pGender').value,
+    name: $('#pName').value.trim(), category: 'Cap', gender: $('#pGender').value,
     colors: split($('#pColors').value), sizes: split($('#pSizes').value),
     price: Number($('#pPrice').value), stock: Number($('#pStock').value), image: $('#pImage').value.trim(),
   };

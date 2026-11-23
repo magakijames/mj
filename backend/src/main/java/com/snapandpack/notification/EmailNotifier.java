@@ -41,6 +41,12 @@ public class EmailNotifier implements Notifier {
     }
 
     /** Sends a plain-text email. A failure is logged and does not stop the action that caused the message. */
+    /** This channel's name, matched against the user's message preferences. */
+    @Override
+    public String kind() {
+        return "email";
+    }
+
     @Override
     public void send(User user, String subject, String message) {
         try {

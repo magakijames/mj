@@ -38,11 +38,17 @@ public class NotificationService {
         this.channels = channels;
     }
 
-    /** Tells one user something: saves it for the site and sends it through the outside channels. */
+    /**
+     * Tells one user something: saves it for the site and sends it through the outside channels the
+     * user has not switched off.
+     */
     @Transactional
     public void notify(User user, String title, String body, String link) {
         save(user.getId(), title, body, link);
         for (Notifier channel : channels) {
+            if (!wanted(user, channel)) {
+                continue;
+            }
             try {
                 channel.send(user, title, body);
             } catch (RuntimeException e) {
@@ -50,6 +56,16 @@ public class NotificationService {
                 log.error("Could not send \"{}\" through {}: {}", title, channel.getClass().getSimpleName(), e.getMessage());
             }
         }
+    }
+
+    /** True when the user has not switched this channel off on their Account page. */
+    private static boolean wanted(User user, Notifier channel) {
+        return switch (channel.kind()) {
+            case "email" -> user.isNotifyEmail();
+            case "sms" -> user.isNotifySms();
+            case "whatsapp" -> user.isNotifyWhatsapp();
+            default -> true;
+        };
     }
 
     /** Tells every active member of staff with one of these roles, inside the site only. */

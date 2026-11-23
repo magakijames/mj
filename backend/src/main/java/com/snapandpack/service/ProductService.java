@@ -75,7 +75,7 @@ public class ProductService {
     /** Copies the form's values onto a product, tidying the colour and size lists. */
     private static void apply(Product product, ProductRequest request) {
         product.setName(request.name().trim());
-        product.setCategory(request.category());
+        product.setCategory("Cap");
         product.setGender(request.gender());
         product.setPrice(request.price());
         product.setStock(request.stock());

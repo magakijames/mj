@@ -1,20 +1,20 @@
 /* Admin area: dashboard, tables and staff tools. */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.stat{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px;color:var(--muted);font-size:13px}
-.stat b{font:700 28px var(--head);display:block;color:var(--ink)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;color:var(--muted);font-size:13px}
+.stat b{font:700 28px var(--head);display:block;color:var(--heading)}
 .tabs{display:flex;gap:8px;margin:22px 0 14px}
-.tabs button{padding:9px 18px;border:1px solid var(--line);background:#fff;border-radius:4px;cursor:pointer;font:600 14px var(--body)}
+.tabs button{padding:9px 18px;border:1px solid var(--line);background:var(--card);border-radius:4px;cursor:pointer;font:600 14px var(--body)}
 .tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:14px}
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:14px}
 .tbl th,.tbl td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-.tbl th{background:#f3f4f2;font-weight:700}
+.tbl th{background:var(--soft);font-weight:700}
 .scroll{overflow-x:auto}
 
 /* ---- added for the multi-page layout ---- */
 .admin-header{position:sticky;top:0;z-index:20}
 .admin-nav{display:flex;gap:6px;flex:1;flex-wrap:wrap}
 .admin-nav a{padding:9px 16px;border-radius:4px;font:600 14px var(--body);color:var(--text);text-decoration:none}
-.admin-nav a:hover{background:#eef0ef}
+.admin-nav a:hover{background:var(--soft)}
 .admin-nav a.on{background:var(--ink);color:#fff}
 .who{font-size:13.5px;font-weight:600;margin-right:6px;white-space:nowrap}
 .stats{margin:20px 0}
@@ -25,11 +25,11 @@
 .tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tbl .actions-cell{width:1%;white-space:nowrap;text-align:right}
 .tbl .btn.small{padding:7px 14px;min-width:72px}
-.tbl select{padding:7px 9px;border:1px solid var(--line);border-radius:4px;background:#fff}
-.tbl tbody tr:hover{background:#fafbfa}
+.tbl select{padding:7px 9px;border:1px solid var(--line);border-radius:4px;background:var(--card)}
+.tbl tbody tr:hover{background:var(--soft)}
 .cell-product{display:flex;align-items:center;gap:12px;min-width:220px}
-.thumb{width:44px;height:44px;flex:none;object-fit:contain;border:1px solid var(--line);border-radius:4px;background:#fff;display:block}
-.orderbox select{padding:7px 9px;border:1px solid var(--line);border-radius:4px;background:#fff;margin-left:6px}
+.thumb{width:44px;height:44px;flex:none;object-fit:contain;border:1px solid var(--line);border-radius:4px;background:var(--card);display:block}
+.orderbox select{padding:7px 9px;border:1px solid var(--line);border-radius:4px;background:var(--card);margin-left:6px}
 .orderbox label{font-size:13px;font-weight:600}
 @media(max-width:860px){.admin-header .actions{flex-wrap:wrap}.who{white-space:normal}.admin-nav{flex-basis:100%;order:3}}
 /* Keeps hidden screen-reader labels inside the scrolling table, so wide tables never widen the page. */
@@ -42,10 +42,23 @@
 .settings-group legend{font:600 17px var(--head);padding:0 8px;margin-left:-8px}
 .settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:10px}
 .settings-grid label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:13.5px}
-.settings-grid input,.settings-grid textarea{padding:11px;border:1px solid var(--line);border-radius:4px;font:400 14px var(--body);background:#fff;color:var(--text);width:100%}
+.settings-grid input,.settings-grid textarea{padding:11px;border:1px solid var(--line);border-radius:4px;font:400 14px var(--body);background:var(--card);color:var(--text);width:100%}
 .settings-grid small{font-weight:400;color:var(--muted)}
 .save-bar{position:sticky;bottom:0;background:var(--bg);padding:14px 0;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
 @media(max-width:860px){.settings-grid{grid-template-columns:1fr}}
 
 /* ---- payment line on admin orders ---- */
 .pay{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 0}
+
+/* ================= phones and tablets ================= */
+.cell-user{display:flex;align-items:center;gap:10px;min-width:170px}
+@media(max-width:600px){
+  .stats{grid-template-columns:1fr 1fr}
+  .stat b{font-size:22px}
+  .shortcuts .btn{flex:1 1 45%}
+  .orderbox select{margin:6px 0 0;width:100%}
+}
+
+/* Header order: on wide screens the profile picture sits at the far right; on phones it sits next to the logo. */
+.admin-header .quick{order:5}
+@media(max-width:1100px){.admin-header .quick{order:1;margin-left:auto}.admin-header .admin-nav,.admin-header .actions{order:4}}

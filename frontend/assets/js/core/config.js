@@ -55,7 +55,7 @@ export const ADMIN_PAGES = [
   { key: 'activity', label: 'Activity', path: 'admin/activity.html', roles: CAN.superAdmin },
 ];
 
-export const ORDER_STATUSES = { PENDING: 'Pending', SHIPPED: 'Shipped', DELIVERED: 'Delivered', CANCELLED: 'Cancelled' };
+export const ORDER_STATUSES = { PENDING: 'Pending', SHIPPED: 'Shipped', IN_TRANSIT: 'In transit', DELIVERED: 'Delivered', CANCELLED: 'Cancelled' };
 
 export const COLORS = {
   Black: '#222', Green: '#1f6b4a', Navy: '#1f3a5f', Beige: '#d8c3a5', Red: '#c0392b', Grey: '#888', White: '#fff',
@@ -67,15 +67,15 @@ export const COLORS = {
 // The real values are kept in the database and edited on the admin "Site settings" page.
 export const DEFAULT_SETTINGS = {
   shop_name: 'Snap & Pack',
-  tagline: 'Bags & caps for every day',
+  tagline: 'Caps for every day',
   announcement: 'Free shipping on orders over KSh 6,500 · Easy 30-day returns',
-  hero_title: 'Carry it well.\nWear it better.',
-  hero_text: 'Backpacks, handbags and caps in the sizes and colours you actually want.',
+  hero_title: 'Top it off.\nWear it your way.',
+  hero_text: 'Fitted, snapback and everyday caps in the sizes and colours you actually want.',
   perk1_title: 'Free shipping', perk1_text: 'On orders over KSh 6,500',
   perk2_title: 'Easy returns', perk2_text: '30 days, no fuss',
   perk3_title: 'Customer support', perk3_text: 'Here every day',
   perk4_title: 'Secure checkout', perk4_text: 'Your details stay safe',
-  footer_about: 'Your one-stop shop for bags and caps.',
+  footer_about: 'Your one-stop shop for caps.',
   contact_email: '',
   contact_phone: '',
 };
@@ -122,4 +122,5 @@ export const ACTIVITY_LABELS = {
   EMAIL_VERIFIED: 'Email confirmed', EMAIL_VERIFIED_BY_ADMIN: 'Email confirmed by admin',
   MFA_ENABLED: 'Two-step sign-in switched on', MFA_DISABLED: 'Two-step sign-in switched off',
   MFA_RESET: 'Two-step sign-in reset by admin', MFA_RECOVERY_CODE_USED: 'Recovery code used',
+  EMAIL_CHANGED: 'Email address changed', PASSWORD_CHANGED: 'Password changed',
 };

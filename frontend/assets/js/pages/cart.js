@@ -28,7 +28,7 @@ function render() {
     </div>` : `
     <div class="ci"><div class="ci-info"><b>This product is no longer sold</b></div>
       <button class="link" data-step="-999" data-index="${index}">Remove</button></div>`).join('')
-    : `<p class="empty">Your cart is empty. <a href="${url('index.html')}">Browse bags and caps</a>.</p>`;
+    : `<p class="empty">Your cart is empty. <a href="${url('index.html')}">Browse caps</a>.</p>`;
 
   $('#cartTotal').textContent = money(total);
   $('#checkout').hidden = !lines.length;
@@ -48,6 +48,36 @@ $('#cartLines').addEventListener('click', e => {
 
 $('#signInLink').href = url('pages/login.html') + '?next=' + encodeURIComponent(location.href);
 
+let savedAddresses = [];
+const NEW_ADDRESS = 'new';
+
+// Fills in checkout from the account: the contact phone, and the saved delivery locations to choose
+// from (the default one picked first). "Another address" shows the box for typing a new one.
+async function prefillCheckout() {
+  if (!getUser()) return;
+  try {
+    const [me, addresses] = await Promise.all([api('/auth/me'), api('/account/addresses')]);
+    if (me.phone && !$('#phone').value) $('#phone').value = me.phone;
+    savedAddresses = addresses;
+  } catch { /* checkout still works by typing everything in */ }
+  if (savedAddresses.length) {
+    $('#savedAddress').innerHTML = savedAddresses.map(a =>
+      `<option value="${a.id}">${esc(a.label)}: ${esc(a.address)}</option>`).join('')
+      + `<option value="${NEW_ADDRESS}">Another address…</option>`;
+    $('#savedField').hidden = false;
+  }
+  showAddressBox();
+}
+
+// Shows the typed-address box (and "save it") only when no saved location is chosen.
+function showAddressBox() {
+  const typing = !savedAddresses.length || $('#savedAddress').value === NEW_ADDRESS;
+  $('#addressField').hidden = !typing;
+  $('#address').required = typing;
+  $('#saveField').hidden = !typing;
+}
+$('#savedAddress').addEventListener('change', showAddressBox);
+
 // Places the order: sends the cart lines, phone and address; the backend works out the prices.
 // Payment happens next, on the "My orders" page.
 $('#checkoutForm').addEventListener('submit', async e => {
@@ -55,8 +85,13 @@ $('#checkoutForm').addEventListener('submit', async e => {
   const error = $('#formError');
   error.textContent = '';
   const items = getCart().filter(line => products.some(p => p.id === line.productId));
+  const chosen = savedAddresses.find(a => String(a.id) === $('#savedAddress').value);
+  const address = chosen && $('#addressField').hidden ? chosen.address : $('#address').value.trim();
   try {
-    const order = await api('/orders', { method: 'POST', body: { items, phone: $('#phone').value.trim(), address: $('#address').value.trim() } });
+    if (!chosen && $('#saveAddress').checked) {
+      await api('/account/addresses', { method: 'POST', body: { label: 'Saved at checkout', address, makeDefault: false } });
+    }
+    const order = await api('/orders', { method: 'POST', body: { items, phone: $('#phone').value.trim(), address } });
     clearCart();
     location.href = url('pages/orders.html') + '?placed=' + order.id;
   } catch (err) {
@@ -68,6 +103,7 @@ $('#checkoutForm').addEventListener('submit', async e => {
 try {
   products = await api('/products');
   render();
+  prefillCheckout();
 } catch (error) {
   $('#cartLines').innerHTML = `<p class="empty">${esc(error.message)}</p>`;
 }

@@ -1,6 +1,6 @@
 # Snap & Pack
 
-An online store for bags and caps, in three parts:
+An online store for caps, in three parts:
 
 ```
 frontend/   The website (HTML, CSS, JavaScript). Open it with VS Code Live Server.
@@ -18,10 +18,11 @@ In SQL Server Management Studio, connected as an administrator, run these in ord
 | `database/02_schema.sql` | Creates the main tables. Select the `SnapAndPack` database first. |
 | `database/03_security_and_settings.sql` | Adds sign-in protection, password reset links, editable site text, the activity record and extra data rules. |
 | `database/05_roles_payments_notifications.sql` | Adds the new staff roles, room for Argon2id password hashes, sign-out support, M-Pesa payments and notifications. |
+| `database/07_account_settings_caps_only.sql` | Adds account settings (contact phone, profile photo, theme, message choices), saved delivery locations and the In transit order status, and removes bag products (the shop sells caps only). Gives the website's login its permissions on the new table itself. |
 | `database/06_mfa_and_email_confirmation.sql` | Adds two-step sign-in and email confirmation. It gives the website's login its permissions on the new tables itself. |
 | `database/04_app_login_permissions.sql` | Run after 05, and again if you add tables by hand. Gives the backend's login (`clearance_app`) only the rights it needs, through a database role. Edit the login name inside the script if yours is different. |
 
-Select the `SnapAndPack` database before running 02, 03, 05 and 06. On a new database the order is 01, 02, 03, 05, 04, 06.
+Select the `SnapAndPack` database before running 02, 03, 05, 06 and 07. On a new database the order is 01, 02, 03, 05, 04, 06, 07.
 
 **Upgrading a database that is already running:** run only the scripts you have not run yet, in number
 order, and then `04` again. Your products, accounts and orders are kept. Script 05 renames the old
@@ -144,6 +145,25 @@ After the password, sign-in asks for a 6-digit code from an authenticator app on
 The authenticator secrets are stored encrypted. Set `MFA_ENCRYPTION_KEY` before going live and keep it
 safe: if it changes, everyone has to set up two-step sign-in again.
 
+## Account settings
+
+Every signed-in user has an **Account settings** page (their profile picture in the header opens it):
+
+- **Profile:** name (at least two names, such as first and last), contact phone, and a profile photo.
+  Without a photo, the header shows the person's initials.
+- **Email:** change it with the current password. The new address must be confirmed with a link, and a
+  notice goes to the old one.
+- **Password:** change it with the current one. Other devices are signed out; this one stays signed in.
+- **Delivery locations:** save places such as Home and Office, and choose the default. Checkout offers them,
+  fills in the contact phone, and can save a newly typed address.
+- **Preferences:** light, dark or device theme, and whether order messages may go by email, SMS or WhatsApp
+  once those are connected.
+- **Two-step sign-in.**
+
+Every password box has a **Show** button. When paying, the M-Pesa number box starts empty, because people
+often pay from a different number than their contact one; spaces and dashes in the number are fine.
+Orders move through Pending, Shipped, **In transit**, Delivered (or Cancelled).
+
 ## Confirming email addresses
 
 A new customer is sent a link to confirm their email address. Until they open it they can browse and
@@ -246,6 +266,7 @@ database/
   04_app_login_permissions.sql      (run after 05)
   05_roles_payments_notifications.sql
   06_mfa_and_email_confirmation.sql
+  07_account_settings_caps_only.sql
 
 uploads/                     product photos uploaded by staff (created on first upload)
 ```
@@ -260,6 +281,9 @@ uploads/                     product photos uploaded by staff (created on first 
 | `POST /api/auth/verify-email` | anyone with a link | Confirm an email address |
 | `POST /api/auth/resend-verification` | signed in | Send the confirmation link again |
 | `POST /api/auth/mfa/setup`, `/mfa/enable`, `/mfa/disable` | signed in | Set up, switch on and switch off two-step sign-in |
+| `PUT /api/account/profile`, `POST /api/account/email`, `POST /api/account/password`, `PUT /api/account/preferences` | signed in | Own account settings |
+| `POST`/`DELETE /api/account/avatar` | signed in | Profile photo |
+| `GET`/`POST /api/account/addresses`, `PUT`/`DELETE /api/account/addresses/{id}` | signed in | Saved delivery locations |
 | `GET /api/auth/me` | signed in | Current user and role |
 | `POST /api/auth/forgot-password` | anyone | Create a password reset link |
 | `POST /api/auth/reset-password` | anyone with a link | Set a new password |
@@ -292,5 +316,5 @@ See `SECURITY.md` for the full list. The main gaps:
 
 - Real M-Pesa and email have code but have not been run against Safaricom or a mail server.
 - SMS and WhatsApp are placeholders.
-- Refunds, and managing product categories from the admin area (categories are fixed as Bag and Cap).
+- Refunds.
 - Changing your own password while signed in (use "Forgot your password?" for now).

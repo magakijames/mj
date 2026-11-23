@@ -79,6 +79,10 @@ IF OBJECT_ID('dbo.notifications') IS NOT NULL
 IF OBJECT_ID('dbo.email_verification_tokens') IS NOT NULL
     GRANT SELECT, INSERT, DELETE ON dbo.email_verification_tokens TO shop_app_role;
 
+-- Saved delivery locations: full control, because users add, change and delete their own.
+IF OBJECT_ID('dbo.delivery_addresses') IS NOT NULL
+    GRANT SELECT, INSERT, UPDATE, DELETE ON dbo.delivery_addresses TO shop_app_role;
+
 -- Recovery codes for two-step sign-in: created, read, marked as used, removed when reset.
 IF OBJECT_ID('dbo.mfa_recovery_codes') IS NOT NULL
     GRANT SELECT, INSERT, UPDATE, DELETE ON dbo.mfa_recovery_codes TO shop_app_role;

@@ -10,13 +10,14 @@ let orders = [];
 const justPlaced = Number(new URLSearchParams(location.search).get('placed')) || null;
 
 // The payment part of an order card: a receipt when paid, otherwise a phone box and "Pay with M-Pesa".
+// The box starts empty on purpose: people often pay from a different number than their contact one.
 function paymentBox(order) {
   if (order.paid) return `<p class="pay paid"><span class="status delivered">Paid</span> M-Pesa receipt ${esc(order.paymentReference)}</p>`;
   if (order.status === 'CANCELLED') return '';
   return `<form class="pay" data-pay="${order.id}">
     <span class="status pending">Not paid yet</span>
-    <label class="visually-hidden" for="phone${order.id}">M-Pesa phone number</label>
-    <input id="phone${order.id}" name="phone" type="tel" value="${esc(order.phone)}" placeholder="0712345678" required>
+    <label class="pay-label" for="phone${order.id}">M-Pesa number to pay with</label>
+    <input id="phone${order.id}" name="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="e.g. 0712345678" required>
     <button class="btn small">Pay ${money(order.total)} with M-Pesa</button>
     <span class="meta pay-note" role="status"></span>
   </form>`;

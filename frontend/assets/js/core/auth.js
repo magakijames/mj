@@ -10,8 +10,17 @@ export function getUser() {
   try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; }
 }
 
-// Remembers who signed in, after signing in or registering.
-export const setAuth = user => localStorage.setItem(KEY, JSON.stringify(user));
+// Remembers who signed in, after signing in or registering, and applies their colour theme.
+export function setAuth(user) {
+  localStorage.setItem(KEY, JSON.stringify(user));
+  if (user && user.theme) setTheme(user.theme);
+}
+
+// Saves the colour theme in this browser ("light", "dark" or "system") and applies it at once.
+export function setTheme(theme) {
+  localStorage.setItem('sp_theme', theme);
+  if (window.spApplyTheme) window.spApplyTheme();
+}
 
 // Forgets who was signed in.
 export const clearAuth = () => localStorage.removeItem(KEY);

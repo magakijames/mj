@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Products – Snap &amp; Pack</title>
+  <script src="../assets/js/core/theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -27,11 +28,10 @@
       <form id="productForm" class="form">
         <label>Product name <input id="pName" maxlength="150" required></label>
         <div class="form-row">
-          <label>Type <select id="pCategory"><option>Bag</option><option>Cap</option></select></label>
           <label>For <select id="pGender"><option>Men</option><option>Women</option><option>Unisex</option><option>Kids</option></select></label>
         </div>
-        <label>Colours <input id="pColors" placeholder="Black, Navy, Beige" required><small>Separate with commas.</small></label>
-        <label>Sizes <input id="pSizes" placeholder="S, M, L" required><small>Separate with commas.</small></label>
+        <label>Colours <input id="pColors" placeholder="Black, Navy, Red" required><small>Separate with commas.</small></label>
+        <label>Sizes <input id="pSizes" placeholder="S/M, L/XL or One size" required><small>Separate with commas.</small></label>
         <div class="form-row">
           <label>Price (KSh) <input id="pPrice" type="number" min="0" step="1" required></label>
           <label>Stock <input id="pStock" type="number" min="0" step="1" required></label>

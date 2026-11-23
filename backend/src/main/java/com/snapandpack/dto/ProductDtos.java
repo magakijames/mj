@@ -20,7 +20,8 @@ public final class ProductDtos {
     /** What the admin product form sends when adding or editing a product. */
     public record ProductRequest(
             @NotBlank(message = "Enter a product name") @Size(max = 150) String name,
-            @NotBlank @Pattern(regexp = "Bag|Cap", message = "Category must be Bag or Cap") String category,
+            /** Always "Cap": the shop sells caps only. Sent as null or "Cap". */
+            @Pattern(regexp = "Cap", message = "The shop sells caps only") String category,
             @NotBlank @Pattern(regexp = "Men|Women|Unisex|Kids", message = "Choose Men, Women, Unisex or Kids") String gender,
             @NotEmpty(message = "Add at least one colour") List<@NotBlank @Size(max = 50) String> colors,
             @NotEmpty(message = "Add at least one size") List<@NotBlank @Size(max = 50) String> sizes,

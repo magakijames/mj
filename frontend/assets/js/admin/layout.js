@@ -4,7 +4,7 @@ import { url, ADMIN_PAGES } from '../core/config.js';
 import { setAuth, isStaff, requireSignIn, signOut } from '../core/auth.js';
 import { notificationLink, watchNotifications } from '../core/notifications.js';
 import { loadSettings } from '../core/settings.js';
-import { $, esc, roleLabel, applyShopName, toast } from '../core/ui.js';
+import { $, esc, roleLabel, applyShopName, toast, avatarHtml, enablePasswordToggles, wireMenuToggle } from '../core/ui.js';
 
 // The menu label for an admin page. Support staff see "Customers" where the super admin sees "Users".
 export const pageLabel = (page, user) => (page.key === 'users' && user.role !== 'SUPER_ADMIN' ? 'Customers' : page.label);
@@ -37,18 +37,23 @@ export async function openAdminPage(pageKey) {
   $('#adminHeader').innerHTML = `
     <header class="header admin-header">
       <a class="logo" href="${url('admin/index.html')}">${esc(settings.shop_name)}<small>Admin area</small></a>
-      <nav class="admin-nav" aria-label="Admin">
+      <div class="quick">
+        <a class="avatar-link" href="${url('pages/account.html')}" title="Account settings" aria-label="Account settings">${avatarHtml(user)}</a>
+        <button class="menu-toggle" aria-controls="adminMenu" aria-expanded="false">Menu</button>
+      </div>
+      <nav class="admin-nav" id="adminMenu" aria-label="Admin">
         ${menu.map(p => `<a href="${url(p.path)}" ${p.key === pageKey ? 'class="on" aria-current="page"' : ''}>${pageLabel(p, user)}</a>`).join('')}
       </nav>
       <div class="actions">
         <span class="who">${esc(user.name)} <span class="badge">${roleLabel(user.role)}</span></span>
         ${notificationLink()}
-        <a class="link" href="${url('pages/account.html')}">Account</a>
         <a class="link" href="${url('index.html')}">View store</a>
         <button class="link" id="signOutBtn">Sign out</button>
       </div>
     </header>`;
   $('#signOutBtn').addEventListener('click', signOut);
+  wireMenuToggle($('#adminHeader .header'));
+  enablePasswordToggles();
   watchNotifications(count => toast(count === 1 ? 'You have a new notification' : `You have ${count} new notifications`));
   return user;
 }
